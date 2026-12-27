@@ -28,6 +28,8 @@
   .btn-dark { background: var(--ink); color: #fff; border: 1px solid var(--ink); }
   .btn-light { background: #fff; color: var(--ink); border: 1px solid var(--line); }
   .btn:hover { opacity: .88; }
+  .actions { display: flex; gap: 8px; align-items: center; }
+  .btn-lang { padding: 10px 12px; font-weight: 600; }
   .banner { border-radius: 12px; border: 1px solid var(--green-line); overflow: hidden; margin-bottom: 28px; }
   .banner-head { display: flex; align-items: center; gap: 12px; padding: 18px 20px; background: var(--green-soft); font-size: 19px; font-weight: 500; }
   .banner-body { padding: 18px 20px; color: var(--ink); font-size: 15px; }
@@ -57,8 +59,6 @@
   .tip b { font-weight: 600; display: block; margin-bottom: 2px; }
   .legend { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-top: 8px; }
   .center { text-align: center; margin: 28px 0; }
-  .history { display: none; }
-  .history.open { display: block; }
   .incident { padding: 16px 20px; border-bottom: 1px solid var(--line); }
   .incident:last-child { border-bottom: 0; }
   .incident h3 { margin: 0 0 4px; font-size: 15px; font-weight: 500; }
@@ -69,7 +69,7 @@
   @media (max-width: 600px) {
     header { margin-bottom: 28px; }
     .brand span { font-size: 22px; }
-    .btn-dark { padding: 8px 12px; font-size: 14px; }
+    .btn-dark, .btn-lang { padding: 8px 12px; font-size: 14px; }
     .banner-head { font-size: 17px; }
     .bars { gap: 2px; }
   }
@@ -79,47 +79,42 @@
 <div class="wrap">
   <header>
     <a class="brand" href="https://recaut.com"><img src="https://recaut.com/logo_recaut.png" alt=""><span>Recaut</span></a>
-    <a class="btn btn-dark" href="mailto:info@recaut.com?subject=Recaut%20status">Contact support</a>
+    <div class="actions"><button class="btn btn-light btn-lang" id="langToggle" type="button">ES</button><a class="btn btn-dark" href="mailto:info@recaut.com?subject=Recaut%20status" data-t="contact">Contact support</a></div>
   </header>
 
   <section class="banner" id="banner">
-    <div class="banner-head"><span class="dot" id="bannerDot"></span><span id="bannerTitle">Checking our systems…</span></div>
-    <div class="banner-body" id="bannerText">Loading the latest checks.</div>
+    <div class="banner-head"><span class="dot" id="bannerDot"></span><span id="bannerTitle" data-t="checking">Checking our systems…</span></div>
+    <div class="banner-body" id="bannerText" data-t="loading">Loading the latest checks.</div>
   </section>
 
   <section class="card">
     <div class="card-head">
-      <h2>System status</h2>
+      <h2 data-t="systemStatus">System status</h2>
       <div class="range"><button id="prev" aria-label="Previous period">&#8249;</button><span id="rangeLabel">—</span><button id="next" aria-label="Next period">&#8250;</button></div>
     </div>
     <div id="rows"></div>
   </section>
 
-  <div class="center"><button class="btn btn-light" id="historyBtn">
+  <div class="center"><a class="btn btn-light" href="history.html">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-    View history</button></div>
+    <span data-t="viewHistory">View history</span></a></div>
 
-  <section class="card history" id="history">
-    <div class="card-head"><h2>Incident history</h2></div>
-    <div id="incidents"><div class="empty">Loading…</div></div>
-  </section>
-
-  <footer>Checked every 5 minutes from outside Recaut's servers · <a href="https://recaut.com">recaut.com</a></footer>
+  <footer><span data-t="footer">Checked every 5 minutes from outside Recaut's servers</span> · <a href="https://recaut.com">recaut.com</a></footer>
 </div>
 <div class="tip" id="tip"></div>
 
+<script src="i18n.js"></script>
 <script>
 const REPO = "jimenarioja/recaut-status";
 const RAW = `https://raw.githubusercontent.com/${REPO}/master`;
 const DAY = 86400000;
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 let sites = [], offset = 0;
 
 const ymd = (d) => d.toISOString().slice(0, 10);
 const today = () => { const d = new Date(); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())); };
 const daysShown = () => (window.innerWidth < 600 ? 30 : 90);
-const label = (d) => `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+const label = (d) => d.toLocaleDateString(t("locale"), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 function windowDays() {
   const n = daysShown();
@@ -133,7 +128,7 @@ function render() {
   const days = windowDays();
   const first = days[0], last = days[days.length - 1];
   document.getElementById("rangeLabel").textContent =
-    `${MONTHS[first.getUTCMonth()]} ${first.getUTCFullYear()} - ${MONTHS[last.getUTCMonth()]} ${last.getUTCFullYear()}`;
+    `${t("short")[first.getUTCMonth()]} ${first.getUTCFullYear()} - ${t("short")[last.getUTCMonth()]} ${last.getUTCFullYear()}`;
   const earliest = Math.min(...sites.map((s) => s.start.getTime()));
   document.getElementById("next").disabled = offset === 0;
   document.getElementById("prev").disabled = first.getTime() <= earliest;
@@ -151,13 +146,13 @@ function render() {
       return { key, cls: severity(minutes), minutes };
     });
     const pct = tracked ? Math.max(0, 100 - (down / (tracked * 1440)) * 100) : null;
-    const pctText = pct === null ? "No data yet" : `${pct === 100 ? "100" : pct.toFixed(2)}% uptime`;
+    const pctText = pct === null ? t("noData") : t("uptime", { pct: pct === 100 ? "100" : pct.toLocaleString(t("locale"), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) });
     const state = s.status === "up" ? "" : s.status === "degraded" ? "degraded" : "down";
     const row = document.createElement("div");
     row.className = "row";
-    row.innerHTML = `<div class="row-top"><div class="name"><span class="dot ${state}">${CHECK}</span>${s.name}</div><div class="uptime">${pctText}</div></div>
+    row.innerHTML = `<div class="row-top"><div class="name"><span class="dot ${state}">${CHECK}</span>${siteName(s.name)}</div><div class="uptime">${pctText}</div></div>
       <div class="bars">${bars.map((b) => `<span class="bar ${b.cls}" data-day="${b.key}" data-min="${b.minutes === null ? "" : b.minutes}"></span>`).join("")}</div>
-      <div class="legend"><span>${daysShown()} days ago</span><span>${offset === 0 ? "Today" : label(last)}</span></div>`;
+      <div class="legend"><span>${t("daysAgo", { n: daysShown() })}</span><span>${offset === 0 ? t("today") : label(last)}</span></div>`;
     rows.appendChild(row);
   }
 
@@ -167,11 +162,11 @@ function render() {
   banner.className = "banner" + (anyDown ? " down" : anySlow ? " degraded" : "");
   dot.className = "dot" + (anyDown ? " down" : anySlow ? " degraded" : "");
   dot.innerHTML = CHECK;
-  const affected = sites.filter((s) => s.status !== "up").map((s) => s.name).join(", ");
-  document.getElementById("bannerTitle").textContent = anyDown ? "Some systems are down" : anySlow ? "Some systems are slower than usual" : "We’re fully operational";
+  const affected = sites.filter((s) => s.status !== "up").map((s) => siteName(s.name)).join(", ");
+  document.getElementById("bannerTitle").textContent = anyDown ? t("someDown") : anySlow ? t("someSlow") : t("allUp");
   document.getElementById("bannerText").textContent = anyDown || anySlow
-    ? `We’re looking into an issue affecting: ${affected}.`
-    : "We’re not aware of any issues affecting our systems.";
+    ? t("affected", { list: affected })
+    : t("allUpText");
 }
 
 const tip = document.getElementById("tip");
@@ -180,30 +175,14 @@ document.addEventListener("mouseover", (e) => {
   if (!b) { tip.style.display = "none"; return; }
   const d = new Date(b.dataset.day + "T00:00:00Z");
   const m = b.dataset.min;
-  tip.innerHTML = `<b>${label(d)}</b>${m === "" ? "No data" : Number(m) === 0 ? "No downtime" : `${m} min of downtime`}`;
+  tip.innerHTML = `<b>${label(d)}</b>${m === "" ? t("noDataDay") : Number(m) === 0 ? t("noDowntime") : t("downtime", { m })}`;
   const r = b.getBoundingClientRect();
   tip.style.left = `${r.left + r.width / 2}px`; tip.style.top = `${r.top}px`; tip.style.display = "block";
 });
 document.getElementById("prev").onclick = () => { offset += 1; render(); };
 document.getElementById("next").onclick = () => { offset = Math.max(0, offset - 1); render(); };
 window.addEventListener("resize", () => sites.length && render());
-
-document.getElementById("historyBtn").onclick = async () => {
-  const box = document.getElementById("history");
-  box.classList.toggle("open");
-  if (!box.classList.contains("open") || box.dataset.loaded) return;
-  box.dataset.loaded = "1";
-  const list = document.getElementById("incidents");
-  try {
-    const issues = await (await fetch(`https://api.github.com/repos/${REPO}/issues?state=all&per_page=30`)).json();
-    const items = (Array.isArray(issues) ? issues : []).filter((i) => !i.pull_request);
-    list.innerHTML = items.length ? items.map((i) => {
-      const opened = new Date(i.created_at), closed = i.closed_at ? new Date(i.closed_at) : null;
-      const mins = closed ? Math.max(1, Math.round((closed - opened) / 60000)) : null;
-      return `<div class="incident"><h3>${i.title.replace(/[<>]/g, "")}</h3><p>${label(opened)} · ${closed ? `Resolved after ${mins} min` : "Ongoing"}</p></div>`;
-    }).join("") : '<div class="empty">No incidents reported. All systems have been working normally.</div>';
-  } catch { list.innerHTML = '<div class="empty">The incident history could not be loaded.</div>'; }
-};
+setupLanguage(() => sites.length && render());
 
 (async () => {
   try {
@@ -218,8 +197,8 @@ document.getElementById("historyBtn").onclick = async () => {
     }));
     render();
   } catch {
-    document.getElementById("bannerTitle").textContent = "Status data unavailable";
-    document.getElementById("bannerText").textContent = "We couldn’t load the latest checks. Please try again in a few minutes.";
+    document.getElementById("bannerTitle").textContent = t("unavailable");
+    document.getElementById("bannerText").textContent = t("unavailableText");
   }
 })();
 </script>
