@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recaut Status</title>
+<meta name="description" content="Live status of Recaut: website, customer dashboard and API, checked every 5 minutes.">
+<link rel="icon" href="https://recaut.com/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0b1030; --muted: #6b7185; --line: #e6e8ef; --bg: #ffffff;
+    --green: #4cbf8f; --green-soft: #e3f7ef; --green-line: #8fd9b9;
+    --yellow: #f2b544; --yellow-soft: #fdf3df; --yellow-line: #f2cf8b;
+    --red: #e5675c; --red-soft: #fce8e6; --red-line: #f0aba5;
+    --grey: #dfe2ea; --brand: #2556dc;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 800px; margin: 0 auto; padding: 32px 16px 64px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 40px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+  .brand img { width: 36px; height: 36px; }
+  .brand span { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 8px; padding: 10px 16px; font: 500 15px Inter, sans-serif; text-decoration: none; cursor: pointer; }
+  .btn-dark { background: var(--ink); color: #fff; border: 1px solid var(--ink); }
+  .btn-light { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+  .btn:hover { opacity: .88; }
+  .banner { border-radius: 12px; border: 1px solid var(--green-line); overflow: hidden; margin-bottom: 28px; }
+  .banner-head { display: flex; align-items: center; gap: 12px; padding: 18px 20px; background: var(--green-soft); font-size: 19px; font-weight: 500; }
+  .banner-body { padding: 18px 20px; color: var(--ink); font-size: 15px; }
+  .banner.degraded { border-color: var(--yellow-line); } .banner.degraded .banner-head { background: var(--yellow-soft); }
+  .banner.down { border-color: var(--red-line); } .banner.down .banner-head { background: var(--red-soft); }
+  .dot { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; background: var(--green); }
+  .dot svg { width: 13px; height: 13px; }
+  .dot.degraded { background: var(--yellow); } .dot.down { background: var(--red); }
+  .card { border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 1px 2px rgba(11,16,48,.04); }
+  .card-head { display: flex; align-items: center; gap: 20px; padding: 18px 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .card-head h2 { margin: 0; font-size: 18px; font-weight: 500; }
+  .range { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 16px; }
+  .range button { border: 0; background: none; color: var(--muted); cursor: pointer; padding: 2px 6px; font-size: 18px; line-height: 1; border-radius: 6px; }
+  .range button:disabled { opacity: .3; cursor: default; }
+  .range button:not(:disabled):hover { background: #f3f4f8; }
+  .row { padding: 18px 20px; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .row-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .name { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 500; }
+  .name small { color: var(--muted); font-weight: 400; font-size: 14px; }
+  .uptime { color: var(--muted); font-size: 15px; white-space: nowrap; }
+  .bars { display: flex; gap: 3px; height: 30px; position: relative; }
+  .bar { flex: 1; border-radius: 2px; background: var(--green); min-width: 2px; position: relative; }
+  .bar.minor { background: var(--yellow); } .bar.major { background: var(--red); } .bar.none { background: var(--grey); }
+  .bar:hover { opacity: .75; }
+  .tip { position: fixed; z-index: 10; background: var(--ink); color: #fff; font-size: 13px; padding: 8px 10px; border-radius: 8px; pointer-events: none; white-space: nowrap; transform: translate(-50%, -100%); margin-top: -10px; display: none; }
+  .tip b { font-weight: 600; display: block; margin-bottom: 2px; }
+  .legend { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-top: 8px; }
+  .center { text-align: center; margin: 28px 0; }
+  .history { display: none; }
+  .history.open { display: block; }
+  .incident { padding: 16px 20px; border-bottom: 1px solid var(--line); }
+  .incident:last-child { border-bottom: 0; }
+  .incident h3 { margin: 0 0 4px; font-size: 15px; font-weight: 500; }
+  .incident p { margin: 0; color: var(--muted); font-size: 14px; }
+  .empty { padding: 20px; color: var(--muted); font-size: 15px; }
+  footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--muted); }
+  @media (max-width: 600px) {
+    header { margin-bottom: 28px; }
+    .brand span { font-size: 22px; }
+    .btn-dark { padding: 8px 12px; font-size: 14px; }
+    .banner-head { font-size: 17px; }
+    .bars { gap: 2px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://recaut.com"><img src="https://recaut.com/logo_recaut.png" alt=""><span>Recaut</span></a>
+    <a class="btn btn-dark" href="mailto:info@recaut.com?subject=Recaut%20status">Contact support</a>
+  </header>
+
+  <section class="banner" id="banner">
+    <div class="banner-head"><span class="dot" id="bannerDot"></span><span id="bannerTitle">Checking our systems…</span></div>
+    <div class="banner-body" id="bannerText">Loading the latest checks.</div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>System status</h2>
+      <div class="range"><button id="prev" aria-label="Previous period">&#8249;</button><span id="rangeLabel">—</span><button id="next" aria-label="Next period">&#8250;</button></div>
+    </div>
+    <div id="rows"></div>
+  </section>
+
+  <div class="center"><button class="btn btn-light" id="historyBtn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+    View history</button></div>
+
+  <section class="card history" id="history">
+    <div class="card-head"><h2>Incident history</h2></div>
+    <div id="incidents"><div class="empty">Loading…</div></div>
+  </section>
+
+  <footer>Checked every 5 minutes from outside Recaut's servers · <a href="https://recaut.com">recaut.com</a></footer>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+const REPO = "jimenarioja/recaut-status";
+const RAW = `https://raw.githubusercontent.com/${REPO}/master`;
+const DAY = 86400000;
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+let sites = [], offset = 0;
+
+const ymd = (d) => d.toISOString().slice(0, 10);
+const today = () => { const d = new Date(); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())); };
+const daysShown = () => (window.innerWidth < 600 ? 30 : 90);
+const label = (d) => `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+
+function windowDays() {
+  const n = daysShown();
+  const end = new Date(today().getTime() - offset * n * DAY);
+  return Array.from({ length: n }, (_, i) => new Date(end.getTime() - (n - 1 - i) * DAY));
+}
+
+function severity(minutes) { return minutes === 0 ? "" : minutes <= 30 ? "minor" : "major"; }
+
+function render() {
+  const days = windowDays();
+  const first = days[0], last = days[days.length - 1];
+  document.getElementById("rangeLabel").textContent =
+    `${MONTHS[first.getUTCMonth()]} ${first.getUTCFullYear()} - ${MONTHS[last.getUTCMonth()]} ${last.getUTCFullYear()}`;
+  const earliest = Math.min(...sites.map((s) => s.start.getTime()));
+  document.getElementById("next").disabled = offset === 0;
+  document.getElementById("prev").disabled = first.getTime() <= earliest;
+
+  const rows = document.getElementById("rows");
+  rows.innerHTML = "";
+  for (const s of sites) {
+    let down = 0, tracked = 0;
+    const bars = days.map((d) => {
+      const key = ymd(d);
+      if (d < new Date(Date.UTC(s.start.getUTCFullYear(), s.start.getUTCMonth(), s.start.getUTCDate())) || d > today()) return { key, cls: "none", minutes: null };
+      let minutes = (s.daily[key] || 0);
+      if (key === ymd(today()) && s.status === "down") minutes = Math.max(minutes, 31);
+      down += minutes; tracked += 1;
+      return { key, cls: severity(minutes), minutes };
+    });
+    const pct = tracked ? Math.max(0, 100 - (down / (tracked * 1440)) * 100) : null;
+    const pctText = pct === null ? "No data yet" : `${pct === 100 ? "100" : pct.toFixed(2)}% uptime`;
+    const state = s.status === "up" ? "" : s.status === "degraded" ? "degraded" : "down";
+    const row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML = `<div class="row-top"><div class="name"><span class="dot ${state}">${CHECK}</span>${s.name}</div><div class="uptime">${pctText}</div></div>
+      <div class="bars">${bars.map((b) => `<span class="bar ${b.cls}" data-day="${b.key}" data-min="${b.minutes === null ? "" : b.minutes}"></span>`).join("")}</div>
+      <div class="legend"><span>${daysShown()} days ago</span><span>${offset === 0 ? "Today" : label(last)}</span></div>`;
+    rows.appendChild(row);
+  }
+
+  const anyDown = sites.some((s) => s.status === "down");
+  const anySlow = sites.some((s) => s.status === "degraded");
+  const banner = document.getElementById("banner"), dot = document.getElementById("bannerDot");
+  banner.className = "banner" + (anyDown ? " down" : anySlow ? " degraded" : "");
+  dot.className = "dot" + (anyDown ? " down" : anySlow ? " degraded" : "");
+  dot.innerHTML = CHECK;
+  const affected = sites.filter((s) => s.status !== "up").map((s) => s.name).join(", ");
+  document.getElementById("bannerTitle").textContent = anyDown ? "Some systems are down" : anySlow ? "Some systems are slower than usual" : "We’re fully operational";
+  document.getElementById("bannerText").textContent = anyDown || anySlow
+    ? `We’re looking into an issue affecting: ${affected}.`
+    : "We’re not aware of any issues affecting our systems.";
+}
+
+const tip = document.getElementById("tip");
+document.addEventListener("mouseover", (e) => {
+  const b = e.target.closest(".bar");
+  if (!b) { tip.style.display = "none"; return; }
+  const d = new Date(b.dataset.day + "T00:00:00Z");
+  const m = b.dataset.min;
+  tip.innerHTML = `<b>${label(d)}</b>${m === "" ? "No data" : Number(m) === 0 ? "No downtime" : `${m} min of downtime`}`;
+  const r = b.getBoundingClientRect();
+  tip.style.left = `${r.left + r.width / 2}px`; tip.style.top = `${r.top}px`; tip.style.display = "block";
+});
+document.getElementById("prev").onclick = () => { offset += 1; render(); };
+document.getElementById("next").onclick = () => { offset = Math.max(0, offset - 1); render(); };
+window.addEventListener("resize", () => sites.length && render());
+
+document.getElementById("historyBtn").onclick = async () => {
+  const box = document.getElementById("history");
+  box.classList.toggle("open");
+  if (!box.classList.contains("open") || box.dataset.loaded) return;
+  box.dataset.loaded = "1";
+  const list = document.getElementById("incidents");
+  try {
+    const issues = await (await fetch(`https://api.github.com/repos/${REPO}/issues?state=all&per_page=30`)).json();
+    const items = (Array.isArray(issues) ? issues : []).filter((i) => !i.pull_request);
+    list.innerHTML = items.length ? items.map((i) => {
+      const opened = new Date(i.created_at), closed = i.closed_at ? new Date(i.closed_at) : null;
+      const mins = closed ? Math.max(1, Math.round((closed - opened) / 60000)) : null;
+      return `<div class="incident"><h3>${i.title.replace(/[<>]/g, "")}</h3><p>${label(opened)} · ${closed ? `Resolved after ${mins} min` : "Ongoing"}</p></div>`;
+    }).join("") : '<div class="empty">No incidents reported. All systems have been working normally.</div>';
+  } catch { list.innerHTML = '<div class="empty">The incident history could not be loaded.</div>'; }
+};
+
+(async () => {
+  try {
+    const summary = await (await fetch(`${RAW}/history/summary.json?ts=${Date.now()}`)).json();
+    sites = await Promise.all(summary.map(async (s) => {
+      let start = new Date();
+      try {
+        const yml = await (await fetch(`${RAW}/history/${s.slug}.yml?ts=${Date.now()}`)).text();
+        const m = yml.match(/startTime:\s*(\S+)/); if (m) start = new Date(m[1]);
+      } catch {}
+      return { name: s.name, status: s.status, daily: s.dailyMinutesDown || {}, start };
+    }));
+    render();
+  } catch {
+    document.getElementById("bannerTitle").textContent = "Status data unavailable";
+    document.getElementById("bannerText").textContent = "We couldn’t load the latest checks. Please try again in a few minutes.";
+  }
+})();
+</script>
+</body>
+</html>
