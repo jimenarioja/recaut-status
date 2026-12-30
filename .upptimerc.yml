@@ -8,6 +8,10 @@ sites:
     url: https://app.recaut.com
   - name: API
     url: https://api.recaut.com/health/ready
+  - name: Phone calls
+    url: https://api.recaut.com/health/calls
+  - name: Reminders
+    url: https://api.recaut.com/health/reminders
 
 status-website:
   cname: status.recaut.com
