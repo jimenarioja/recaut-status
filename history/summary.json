@@ -5,18 +5,18 @@
     "icon": "https://icons.duckduckgo.com/ip3/recaut.com.ico",
     "slug": "website",
     "status": "down",
-    "uptime": "99.72%",
-    "uptimeDay": "99.32%",
-    "uptimeWeek": "99.72%",
-    "uptimeMonth": "99.72%",
-    "uptimeYear": "99.72%",
+    "uptime": "95.75%",
+    "uptimeDay": "89.15%",
+    "uptimeWeek": "95.75%",
+    "uptimeMonth": "95.75%",
+    "uptimeYear": "95.75%",
     "time": 791,
-    "timeDay": 952,
+    "timeDay": 0,
     "timeWeek": 791,
     "timeMonth": 791,
     "timeYear": 791,
     "dailyMinutesDown": {
-      "2026-12-30": 10
+      "2026-12-30": 156
     }
   },
   {
@@ -25,18 +25,18 @@
     "icon": "https://icons.duckduckgo.com/ip3/app.recaut.com.ico",
     "slug": "customer-dashboard",
     "status": "down",
-    "uptime": "99.86%",
-    "uptimeDay": "99.66%",
-    "uptimeWeek": "99.86%",
-    "uptimeMonth": "99.86%",
-    "uptimeYear": "99.86%",
+    "uptime": "95.88%",
+    "uptimeDay": "89.49%",
+    "uptimeWeek": "95.88%",
+    "uptimeMonth": "95.88%",
+    "uptimeYear": "95.88%",
     "time": 897,
-    "timeDay": 1093,
+    "timeDay": 0,
     "timeWeek": 897,
     "timeMonth": 897,
     "timeYear": 897,
     "dailyMinutesDown": {
-      "2026-12-30": 5
+      "2026-12-30": 151
     }
   },
   {
@@ -45,16 +45,18 @@
     "icon": "https://icons.duckduckgo.com/ip3/api.recaut.com.ico",
     "slug": "api",
     "status": "down",
-    "uptime": "100.00%",
-    "uptimeDay": "100.00%",
-    "uptimeWeek": "100.00%",
-    "uptimeMonth": "100.00%",
-    "uptimeYear": "100.00%",
+    "uptime": "96.01%",
+    "uptimeDay": "89.83%",
+    "uptimeWeek": "96.01%",
+    "uptimeMonth": "96.01%",
+    "uptimeYear": "96.01%",
     "time": 539,
-    "timeDay": 549,
+    "timeDay": 0,
     "timeWeek": 539,
     "timeMonth": 539,
     "timeYear": 539,
-    "dailyMinutesDown": {}
+    "dailyMinutesDown": {
+      "2026-12-30": 146
+    }
   }
 ]
