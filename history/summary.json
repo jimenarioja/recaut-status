@@ -58,5 +58,41 @@
     "dailyMinutesDown": {
       "2026-12-30": 16
     }
+  },
+  {
+    "name": "Phone calls",
+    "url": "https://api.recaut.com/health/calls",
+    "icon": "https://icons.duckduckgo.com/ip3/api.recaut.com.ico",
+    "slug": "phone-calls",
+    "status": "up",
+    "uptime": "100.00%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
+    "uptimeMonth": "100.00%",
+    "uptimeYear": "100.00%",
+    "time": 341,
+    "timeDay": 341,
+    "timeWeek": 341,
+    "timeMonth": 341,
+    "timeYear": 341,
+    "dailyMinutesDown": {}
+  },
+  {
+    "name": "Reminders",
+    "url": "https://api.recaut.com/health/reminders",
+    "icon": "https://icons.duckduckgo.com/ip3/api.recaut.com.ico",
+    "slug": "reminders",
+    "status": "up",
+    "uptime": "100.00%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
+    "uptimeMonth": "100.00%",
+    "uptimeYear": "100.00%",
+    "time": 325,
+    "timeDay": 325,
+    "timeWeek": 325,
+    "timeMonth": 325,
+    "timeYear": 325,
+    "dailyMinutesDown": {}
   }
 ]
