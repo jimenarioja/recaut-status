@@ -4,53 +4,59 @@
     "url": "https://recaut.com",
     "icon": "https://icons.duckduckgo.com/ip3/recaut.com.ico",
     "slug": "website",
-    "status": "up",
-    "uptime": "100.00%",
-    "uptimeDay": "100.00%",
-    "uptimeWeek": "100.00%",
-    "uptimeMonth": "100.00%",
-    "uptimeYear": "100.00%",
+    "status": "down",
+    "uptime": "99.36%",
+    "uptimeDay": "98.25%",
+    "uptimeWeek": "99.36%",
+    "uptimeMonth": "99.36%",
+    "uptimeYear": "99.36%",
     "time": 809,
     "timeDay": 882,
     "timeWeek": 809,
     "timeMonth": 809,
     "timeYear": 809,
-    "dailyMinutesDown": {}
+    "dailyMinutesDown": {
+      "2026-12-30": 25
+    }
   },
   {
     "name": "Customer dashboard",
     "url": "https://app.recaut.com",
     "icon": "https://icons.duckduckgo.com/ip3/app.recaut.com.ico",
     "slug": "customer-dashboard",
-    "status": "up",
-    "uptime": "100.00%",
-    "uptimeDay": "100.00%",
-    "uptimeWeek": "100.00%",
-    "uptimeMonth": "100.00%",
-    "uptimeYear": "100.00%",
+    "status": "down",
+    "uptime": "99.48%",
+    "uptimeDay": "98.59%",
+    "uptimeWeek": "99.48%",
+    "uptimeMonth": "99.48%",
+    "uptimeYear": "99.48%",
     "time": 906,
     "timeDay": 945,
     "timeWeek": 906,
     "timeMonth": 906,
     "timeYear": 906,
-    "dailyMinutesDown": {}
+    "dailyMinutesDown": {
+      "2026-12-30": 20
+    }
   },
   {
     "name": "API",
     "url": "https://api.recaut.com/health/ready",
     "icon": "https://icons.duckduckgo.com/ip3/api.recaut.com.ico",
     "slug": "api",
-    "status": "up",
-    "uptime": "100.00%",
-    "uptimeDay": "100.00%",
-    "uptimeWeek": "100.00%",
-    "uptimeMonth": "100.00%",
-    "uptimeYear": "100.00%",
+    "status": "down",
+    "uptime": "99.61%",
+    "uptimeDay": "98.93%",
+    "uptimeWeek": "99.61%",
+    "uptimeMonth": "99.61%",
+    "uptimeYear": "99.61%",
     "time": 543,
     "timeDay": 558,
     "timeWeek": 543,
     "timeMonth": 543,
     "timeYear": 543,
-    "dailyMinutesDown": {}
+    "dailyMinutesDown": {
+      "2026-12-30": 15
+    }
   }
 ]
