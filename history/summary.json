@@ -4,19 +4,19 @@
     "url": "https://recaut.com",
     "icon": "https://icons.duckduckgo.com/ip3/recaut.com.ico",
     "slug": "website",
-    "status": "up",
-    "uptime": "99.51%",
-    "uptimeDay": "98.61%",
-    "uptimeWeek": "99.51%",
-    "uptimeMonth": "99.51%",
-    "uptimeYear": "99.51%",
+    "status": "down",
+    "uptime": "99.04%",
+    "uptimeDay": "97.25%",
+    "uptimeWeek": "99.04%",
+    "uptimeMonth": "99.04%",
+    "uptimeYear": "99.04%",
     "time": 870,
     "timeDay": 976,
     "timeWeek": 870,
     "timeMonth": 870,
     "timeYear": 870,
     "dailyMinutesDown": {
-      "2026-12-30": 20
+      "2026-12-30": 40
     }
   },
   {
@@ -24,19 +24,19 @@
     "url": "https://app.recaut.com",
     "icon": "https://icons.duckduckgo.com/ip3/app.recaut.com.ico",
     "slug": "customer-dashboard",
-    "status": "up",
-    "uptime": "99.63%",
-    "uptimeDay": "98.95%",
-    "uptimeWeek": "99.63%",
-    "uptimeMonth": "99.63%",
-    "uptimeYear": "99.63%",
+    "status": "down",
+    "uptime": "99.27%",
+    "uptimeDay": "97.92%",
+    "uptimeWeek": "99.27%",
+    "uptimeMonth": "99.27%",
+    "uptimeYear": "99.27%",
     "time": 956,
     "timeDay": 1035,
     "timeWeek": 956,
     "timeMonth": 956,
     "timeYear": 956,
     "dailyMinutesDown": {
-      "2026-12-30": 15
+      "2026-12-30": 30
     }
   },
   {
@@ -44,19 +44,19 @@
     "url": "https://api.recaut.com/health/ready",
     "icon": "https://icons.duckduckgo.com/ip3/api.recaut.com.ico",
     "slug": "api",
-    "status": "up",
-    "uptime": "99.75%",
-    "uptimeDay": "99.28%",
-    "uptimeWeek": "99.75%",
-    "uptimeMonth": "99.75%",
-    "uptimeYear": "99.75%",
+    "status": "down",
+    "uptime": "99.51%",
+    "uptimeDay": "98.60%",
+    "uptimeWeek": "99.51%",
+    "uptimeMonth": "99.51%",
+    "uptimeYear": "99.51%",
     "time": 545,
     "timeDay": 554,
     "timeWeek": 545,
     "timeMonth": 545,
     "timeYear": 545,
     "dailyMinutesDown": {
-      "2026-12-30": 10
+      "2026-12-30": 20
     }
   },
   {
@@ -64,19 +64,19 @@
     "url": "https://api.recaut.com/health/calls",
     "icon": "https://icons.duckduckgo.com/ip3/api.recaut.com.ico",
     "slug": "phone-calls",
-    "status": "up",
-    "uptime": "95.08%",
-    "uptimeDay": "95.08%",
-    "uptimeWeek": "95.08%",
-    "uptimeMonth": "95.08%",
-    "uptimeYear": "95.08%",
+    "status": "down",
+    "uptime": "94.06%",
+    "uptimeDay": "94.06%",
+    "uptimeWeek": "94.06%",
+    "uptimeMonth": "94.06%",
+    "uptimeYear": "94.06%",
     "time": 440,
     "timeDay": 440,
     "timeWeek": 440,
     "timeMonth": 440,
     "timeYear": 440,
     "dailyMinutesDown": {
-      "2026-12-30": 6
+      "2026-12-30": 11
     }
   },
   {
@@ -84,12 +84,12 @@
     "url": "https://api.recaut.com/health/reminders",
     "icon": "https://icons.duckduckgo.com/ip3/api.recaut.com.ico",
     "slug": "reminders",
-    "status": "up",
-    "uptime": "99.40%",
-    "uptimeDay": "99.40%",
-    "uptimeWeek": "99.40%",
-    "uptimeMonth": "99.40%",
-    "uptimeYear": "99.40%",
+    "status": "down",
+    "uptime": "99.62%",
+    "uptimeDay": "99.62%",
+    "uptimeWeek": "99.62%",
+    "uptimeMonth": "99.62%",
+    "uptimeYear": "99.62%",
     "time": 489,
     "timeDay": 489,
     "timeWeek": 489,
