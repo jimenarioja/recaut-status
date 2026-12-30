@@ -4,19 +4,19 @@
     "url": "https://recaut.com",
     "icon": "https://icons.duckduckgo.com/ip3/recaut.com.ico",
     "slug": "website",
-    "status": "down",
-    "uptime": "95.75%",
-    "uptimeDay": "89.15%",
-    "uptimeWeek": "95.75%",
-    "uptimeMonth": "95.75%",
-    "uptimeYear": "95.75%",
-    "time": 791,
-    "timeDay": 0,
-    "timeWeek": 791,
-    "timeMonth": 791,
-    "timeYear": 791,
+    "status": "up",
+    "uptime": "90.87%",
+    "uptimeDay": "75.46%",
+    "uptimeWeek": "90.87%",
+    "uptimeMonth": "90.87%",
+    "uptimeYear": "90.87%",
+    "time": 809,
+    "timeDay": 882,
+    "timeWeek": 809,
+    "timeMonth": 809,
+    "timeYear": 809,
     "dailyMinutesDown": {
-      "2026-12-30": 156
+      "2026-12-30": 353
     }
   },
   {
@@ -24,19 +24,19 @@
     "url": "https://app.recaut.com",
     "icon": "https://icons.duckduckgo.com/ip3/app.recaut.com.ico",
     "slug": "customer-dashboard",
-    "status": "down",
-    "uptime": "95.88%",
-    "uptimeDay": "89.49%",
-    "uptimeWeek": "95.88%",
-    "uptimeMonth": "95.88%",
-    "uptimeYear": "95.88%",
-    "time": 897,
-    "timeDay": 0,
-    "timeWeek": 897,
-    "timeMonth": 897,
-    "timeYear": 897,
+    "status": "up",
+    "uptime": "91.00%",
+    "uptimeDay": "75.80%",
+    "uptimeWeek": "91.00%",
+    "uptimeMonth": "91.00%",
+    "uptimeYear": "91.00%",
+    "time": 906,
+    "timeDay": 945,
+    "timeWeek": 906,
+    "timeMonth": 906,
+    "timeYear": 906,
     "dailyMinutesDown": {
-      "2026-12-30": 151
+      "2026-12-30": 349
     }
   },
   {
@@ -44,19 +44,19 @@
     "url": "https://api.recaut.com/health/ready",
     "icon": "https://icons.duckduckgo.com/ip3/api.recaut.com.ico",
     "slug": "api",
-    "status": "down",
-    "uptime": "96.01%",
-    "uptimeDay": "89.83%",
-    "uptimeWeek": "96.01%",
-    "uptimeMonth": "96.01%",
-    "uptimeYear": "96.01%",
-    "time": 539,
-    "timeDay": 0,
-    "timeWeek": 539,
-    "timeMonth": 539,
-    "timeYear": 539,
+    "status": "up",
+    "uptime": "91.12%",
+    "uptimeDay": "76.13%",
+    "uptimeWeek": "91.12%",
+    "uptimeMonth": "91.12%",
+    "uptimeYear": "91.12%",
+    "time": 543,
+    "timeDay": 558,
+    "timeWeek": 543,
+    "timeMonth": 543,
+    "timeYear": 543,
     "dailyMinutesDown": {
-      "2026-12-30": 146
+      "2026-12-30": 344
     }
   }
 ]
