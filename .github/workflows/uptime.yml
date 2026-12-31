@@ -47,7 +47,14 @@ jobs:
         with:
           ref: ${{ github.head_ref || github.ref_name }}
           token: ${{ steps.app_token.outputs.token || secrets.GH_PAT || github.token }}
+      # Recaut: not from the template (Update Template CI is disabled). See scripts/confirm_outage.py
+      - name: Discard runners that cannot reach our hosting
+        id: network
+        timeout-minutes: 3
+        continue-on-error: true
+        run: python3 scripts/confirm_outage.py
       - name: Check endpoint status
+        if: ${{ steps.network.outputs.skip != 'true' }}
         uses: upptime/uptime-monitor@v1.46.5
         with:
           command: "update"
