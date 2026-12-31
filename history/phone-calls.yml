@@ -1,7 +1,7 @@
 url: https://api.recaut.com/health/calls
-status: down
-code: 0
-responseTime: 0
-lastUpdated: 2026-12-31T08:15:18.461Z
+status: up
+code: 200
+responseTime: 403
+lastUpdated: 2026-12-31T08:20:45.539Z
 startTime: 2026-12-30T10:19:18.535Z
 generator: Upptime <https://github.com/upptime/upptime>
